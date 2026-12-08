@@ -27,7 +27,11 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
-# vercel
+# cloudflare
+.cloudflare
+.wrangler
+
+# leftover local Vercel CLI state
 .vercel
 
 # typescript

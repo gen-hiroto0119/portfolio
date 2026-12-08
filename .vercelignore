@@ -1,7 +1,0 @@
-dist
-.astro
-.vercel
-node_modules
-.env*
-Blog Content
-.obsidian

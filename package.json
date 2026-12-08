@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "wrangler dev",
     "lint": "eslint"
   },
   "dependencies": {
@@ -13,7 +13,6 @@
     "@fontsource/inter": "^5.3.0",
     "@fontsource/noto-sans-jp": "^5.2.9",
     "@resvg/resvg-js": "^2.6.2",
-    "@vercel/analytics": "^2.0.1",
     "astro": "^7.4.8",
     "satori": "^0.63.2"
   },
@@ -21,7 +20,8 @@
     "@types/node": "^20",
     "eslint": "^9",
     "typescript": "^5",
-    "typescript-eslint": "^8"
+    "typescript-eslint": "^8",
+    "wrangler": "^4.171.1"
   },
   "type": "module",
   "engines": {

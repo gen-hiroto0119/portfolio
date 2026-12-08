@@ -1,9 +1,7 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: (
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://hiroto-portfolio.vercel.app"
-  ).replace(/\/$/, ""),
+  site: "https://hirotofurugen.dev",
   trailingSlash: "never",
   // Inline the small stylesheet so it does not block the first render.
   build: { format: "file", inlineStylesheets: "always" },

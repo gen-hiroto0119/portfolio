@@ -7,7 +7,7 @@ Hiroto Furugenの個人サイト。トップとブログをAstroで静的生成�
 - Astro / TypeScript（出力は静的HTMLのみ）
 - 記事はGitで管理するMarkdown
 - OGP画像はビルド時にsatoriで生成
-- Vercelで配信
+- Cloudflare Workersの静的アセットで配信
 
 ```text
 src/
@@ -36,7 +36,9 @@ npm run lint
 
 PRではGitHub Actionsで`npm run lint`と`npm run build`を実行します。
 
-環境変数はVercelのProductionで管理し、`vercel env pull`で取得します。使うのは公開URLの`NEXT_PUBLIC_SITE_URL`だけで、変数名は既存のVercel設定を引き継ぐため残しています。
+`npm run preview`は、ビルド済みの`dist/`をwranglerで本番と同じルーティングのまま配信します。
+
+配信の設定は`wrangler.jsonc`、リダイレクトは`public/_redirects`にあります。環境変数は使わず、公開URLは`astro.config.ts`の`site`に書いています。Google Analyticsは、Workers Buildsが`main`をビルドしたときだけ読み込みます。
 
 ## 記事
 

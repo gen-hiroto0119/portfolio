@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    // Serve /blog/foo from foo.html and redirect the .html and trailing-slash forms to it.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

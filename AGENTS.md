@@ -1,6 +1,6 @@
 # Portfolio — Agent Guide
 
-Hiroto Furugenの個人サイト。Astroでトップとブログを静的生成し、Vercelから配信する。記事はGitで管理するMarkdown。
+Hiroto Furugenの個人サイト。Astroでトップとブログを静的生成し、Cloudflare Workersの静的アセットとして配信する。記事はGitで管理するMarkdown。
 
 ## 構成
 
@@ -22,7 +22,7 @@ Hiroto Furugenの個人サイト。Astroでトップとブログを静的生成�
 - importはファイル先頭にまとめる。domainはAstroや外部I/Oに依存させない。
 - union / enumのswitchはdefaultでneverチェックを行う。
 - OGP画像はビルド時にsatoriと`@resvg/resvg-js`で生成する。
-- 環境変数はVercelのProductionで管理する。`NEXT_PUBLIC_SITE_URL`は既存設定との互換のため残す。
+- 配信の設定は`wrangler.jsonc`、リダイレクトは`public/_redirects`に置く。公開URLは`astro.config.ts`の`site`に書き、環境変数は使わない。Google AnalyticsはWorkers Buildsが`main`をビルドしたときだけ読み込む。
 - コードの変更はPRで出し、GitHub Actions（`.github/workflows/ci.yml`）のlintとbuildが通ってからマージする。記事は`main`へ直接pushして公開する。
 - 必要最低限の構成を保つ。依頼外のリファクタ・ドキュメント・CI・テスト・検証用スクリプトは追加しない。
 - 実サービスへの変更・記事公開・デプロイ・commit / pushは明示的な依頼がある場合に行う。

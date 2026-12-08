@@ -6,7 +6,7 @@ export default defineConfig([
     "node_modules/**",
     "dist/**",
     ".astro/**",
-    ".vercel/**",
+    ".wrangler/**",
     "Blog Content/**",
   ]),
   ...tseslint.configs.recommended,

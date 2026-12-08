@@ -10,5 +10,12 @@ export default defineConfig({
       htmlHandling: "drop-trailing-slash",
       notFoundHandling: "404-page",
     },
+    observability: {
+      logs: {
+        enabled: true,
+        invocationLogs: true,
+        persist: true,
+      },
+    },
   },
 });

@@ -28,6 +28,7 @@ yarn-error.log*
 .env*
 
 # cloudflare
+.cloudflare
 .wrangler
 
 # leftover local Vercel CLI state

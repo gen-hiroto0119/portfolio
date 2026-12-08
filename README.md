@@ -36,9 +36,9 @@ npm run lint
 
 PRではGitHub Actionsで`npm run lint`と`npm run build`を実行します。
 
-`npm run preview`は、ビルド済みの`dist/`をwranglerで本番と同じルーティングのまま配信します。
+`npm run preview`は、ビルド結果を本番と同じルーティングで配信します。デプロイはCloudflare CLIの`cf deploy`（`npm run deploy`）で、ビルドからアップロードまで行います。
 
-配信の設定は`wrangler.jsonc`、リダイレクトは`public/_redirects`にあります。環境変数は使わず、公開URLは`astro.config.ts`の`site`に書いています。Google Analyticsは、Workers Buildsが`main`をビルドしたときだけ読み込みます。
+配信の設定は`cloudflare.config.ts`、リダイレクトは`public/_redirects`にあります。`@astrojs/cloudflare`は`cf deploy`が受け付けるビルド出力を作るために入れています。全ページをビルド時に生成するので、Workerのスクリプトやバインディングはありません。環境変数は使わず、公開URLは`astro.config.ts`の`site`に書いています。Google Analyticsは、Workers Buildsが`main`をビルドしたときだけ読み込みます。
 
 ## 記事
 

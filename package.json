@@ -5,10 +5,12 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "wrangler dev",
+    "preview": "astro preview",
+    "deploy": "cf deploy",
     "lint": "eslint"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0-beta.6",
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/noto-sans-jp": "^5.2.9",
@@ -17,11 +19,12 @@
     "satori": "^0.63.2"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.10",
     "@types/node": "^20",
+    "cf": "^1.0.0-rc.9",
     "eslint": "^9",
     "typescript": "^5",
-    "typescript-eslint": "^8",
-    "wrangler": "^4.171.1"
+    "typescript-eslint": "^8"
   },
   "type": "module",
   "engines": {

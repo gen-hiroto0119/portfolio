@@ -8,9 +8,16 @@ const posts = await getAllPosts();
 
 const experience = [
   {
+    company: "Neuberger",
+    role: "Software Engineer · Intern",
+    date: "2027.01 — 現在",
+    logo: "neuberger-logo",
+    monochrome: true,
+  },
+  {
     company: "CyberAgent",
     role: "Software Engineer · Intern",
-    date: "2026.07 — 現在",
+    date: "2026.07 — 2026.12",
     logo: "cyberagent-logo-clean",
   },
   {
@@ -43,7 +50,13 @@ const experience = [
         experience.map((job) => (
           <li class="row">
             <span class="job">
-              <img src={`/portfolio/${job.logo}.svg`} width="16" height="16" alt="" />
+              <img
+                class:list={{ monochrome: job.monochrome }}
+                src={`/portfolio/${job.logo}.svg`}
+                width="16"
+                height="16"
+                alt=""
+              />
               <span lang="en">
                 {job.company} <span class="portfolio-secondary">~ {job.role}</span>
               </span>
@@ -97,6 +110,9 @@ const experience = [
     object-fit: contain;
     align-self: center;
     flex-shrink: 0;
+  }
+  .job .monochrome {
+    filter: var(--monochrome-filter);
   }
   .date {
     color: var(--muted-foreground);
